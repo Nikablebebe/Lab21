@@ -72,4 +72,42 @@ else
     Console.WriteLine("Задача не найдена");
 }
 
+Console.WriteLine($"Количество задач: {tasks.Count}");
 
+PrintTasks(tasks);
+
+void PrintTasks(List<string> tasks)
+{
+    if (tasks.Count == 0)
+    {
+        Console.WriteLine("Список пуст");
+        return;
+    }
+
+    for (int i = 0; i < tasks.Count; i++)
+    {
+        Console.WriteLine($"{i}: {tasks[i]}");
+    }
+}
+
+bool InsertTaskSafe(List<string> tasks, int index, string title)
+{
+    if (index < 0 || index > tasks.Count)
+    {
+        return false;
+    }
+
+    tasks.Insert(index, title);
+    return true;
+}
+
+bool RemoveTaskAtSafe(List<string> tasks, int index)
+{
+    if (index < 0 || index >= tasks.Count)
+    {
+        return false;
+    }
+
+    tasks.RemoveAt(index);
+    return true;
+}
